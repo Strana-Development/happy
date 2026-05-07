@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест: Счастье как рабочий инструмент: как повысить вовлеченность и бизнес-результаты команды</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #e0e0e0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .question-block {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .question-block.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .question-number {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .question h3 {
+      font-size: 1.3rem;
+      color: #333;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .options {
+      list-style: none;
+    }
+
+    .options li {
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 18px 24px;
+      border: 2px solid #e0e0e0;
+      border-radius: 16px;
+      background: white;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #444;
+      text-align: left;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      border-color: #667eea;
+      background: #f8f9ff;
+      transform: translateX(8px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    }
+
+    .option-btn.selected-correct {
+      border-color: #4caf50;
+      background: #e8f5e9;
+      color: #2e7d32;
+      transform: translateX(8px);
+    }
+
+    .option-btn.selected-wrong {
+      border-color: #f44336;
+      background: #ffebee;
+      color: #c62828;
+      transform: translateX(8px);
+    }
+
+    .option-btn.disabled {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover .option-letter {
+      background: #667eea;
+      color: white;
+    }
+
+    .option-btn.selected-correct .option-letter {
+      background: #4caf50;
+      color: white;
+    }
+
+    .option-btn.selected-wrong .option-letter {
+      background: #f44336;
+      color: white;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-prev {
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    .btn-prev:hover {
+      background: #e0e0e0;
+      transform: translateX(-4px);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-next:hover {
+      transform: translateX(4px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-next:disabled {
+      background: #ccc;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .result-screen {
+      display: none;
+      padding: 60px 40px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .result-screen.active {
+      display: block;
+    }
+
+    .result-icon {
+      font-size: 5rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .result-title {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .score-ring {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: conic-gradient(#667eea calc(var(--score) * 1%), #e0e0e0 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      position: relative;
+    }
+
+    .score-ring::before {
+      content: '';
+      width: 150px;
+      height: 150px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .score-ring span {
+      position: relative;
+      z-index: 1;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .result-message {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .summary-section {
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .summary-title {
+      font-size: 1.4rem;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .summary-item {
+      background: #f8f9ff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+      animation: slideUp 0.5s ease;
+    }
+
+    .summary-item.correct {
+      border-left-color: #4caf50;
+      background: #f1f8e9;
+    }
+
+    .summary-item.wrong {
+      border-left-color: #f44336;
+      background: #ffebee;
+    }
+
+    .summary-question {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .summary-answer {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .summary-answer strong {
+      color: #667eea;
+    }
+
+    .summary-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .summary-status.correct {
+      background: #4caf50;
+      color: white;
+    }
+
+    .summary-status.wrong {
+      background: #f44336;
+      color: white;
+    }
+
+    .btn-restart {
+      display: block;
+      margin: 40px auto 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 16px 48px;
+      font-size: 1.1rem;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-restart:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 10px;
+      }
+
+      .header {
+        padding: 25px 20px;
+      }
+
+      .header h1 {
+        font-size: 1.4rem;
+      }
+
+      .content {
+        padding: 25px 20px;
+      }
+
+      .option-btn {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .result-screen {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <div class="header">
+    <h1>🎯 Тест: Счастье как рабочий инструмент: как повысить вовлеченность и бизнес-результаты команды</h1>
+    <p>Проверьте свои знания по теме корпоративного благополучия</p>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="content" id="quizContent">
+    <!-- Вопрос 1 -->
+    <div class="question-block active" data-q="1">
+      <span class="question-number">Вопрос 1 из 8</span>
+      <h3>Какой рост продуктивности наблюдается при позитивном эмоциональном фоне сотрудников?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 1)"><span class="option-letter">A</span>+5%</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 1)"><span class="option-letter">B</span>+12%</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 1)"><span class="option-letter">C</span>+20%</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 1)"><span class="option-letter">D</span>+30%</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 2 -->
+    <div class="question-block" data-q="2">
+      <span class="question-number">Вопрос 2 из 8</span>
+      <h3>Что означает буква P в модели PERK?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 2)"><span class="option-letter">A</span>Performance</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 2)"><span class="option-letter">B</span>Purpose</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 2)"><span class="option-letter">C</span>Partnership</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 2)"><span class="option-letter">D</span>Productivity</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 3 -->
+    <div class="question-block" data-q="3">
+      <span class="question-number">Вопрос 3 из 8</span>
+      <h3>Какая компания использовала модель «1-1-1»?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 3)"><span class="option-letter">A</span>Patagonia</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 3)"><span class="option-letter">B</span>АДВ</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 3)"><span class="option-letter">C</span>Salesforce</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 3)"><span class="option-letter">D</span>ПРАВОКАРД</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 4 -->
+    <div class="question-block" data-q="4">
+      <span class="question-number">Вопрос 4 из 8</span>
+      <h3>Что стало решением проблемы слабых коммуникаций в компании ПРАВОКАРД?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 4)"><span class="option-letter">A</span>Введение гибкого графика</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 4)"><span class="option-letter">B</span>Создание корпоративной платформы с сотрудниками</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 4)"><span class="option-letter">C</span>Организация спортивных мероприятий</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 4)"><span class="option-letter">D</span>Увеличение зарплаты</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 5 -->
+    <div class="question-block" data-q="5">
+      <span class="question-number">Вопрос 5 из 8</span>
+      <h3>Какой компонент модели PERK связан с поддержкой и балансом работы и личной жизни?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 5)"><span class="option-letter">A</span>Kindness</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 5)"><span class="option-letter">B</span>Purpose</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 5)"><span class="option-letter">C</span>Resilience</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 5)"><span class="option-letter">D</span>Engagement</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 6 -->
+    <div class="question-block" data-q="6">
+      <span class="question-number">Вопрос 6 из 8</span>
+      <h3>Что сделала компания АДВ для борьбы со стрессом сотрудников?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 6)"><span class="option-letter">A</span>Организовала спортивные соревнования</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 6)"><span class="option-letter">B</span>Создала закрытый Telegram-канал и коуч-сессии</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 6)"><span class="option-letter">C</span>Сократила рабочий день</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 6)"><span class="option-letter">D</span>Перевела всех сотрудников на удаленную работу</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 7 -->
+    <div class="question-block" data-q="7">
+      <span class="question-number">Вопрос 7 из 8</span>
+      <h3>Какой результат получила Patagonia благодаря проявлению доброты к сотрудникам?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 7)"><span class="option-letter">A</span>Рост прибыли на 20%</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 7)"><span class="option-letter">B</span>Снижение текучести в 2 раза</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 7)"><span class="option-letter">C</span>Увеличение рабочего времени</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 7)"><span class="option-letter">D</span>Рост количества клиентов</button></li>
+      </ul>
+    </div>
+
+    <!-- Вопрос 8 -->
+    <div class="question-block" data-q="8">
+      <span class="question-number">Вопрос 8 из 8</span>
+      <h3>Что рекомендуется сделать первым шагом для улучшения показателей команды?</h3>
+      <ul class="options">
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 8)"><span class="option-letter">A</span>Повысить зарплаты</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, true, 8)"><span class="option-letter">B</span>Оценить состояние сотрудников</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 8)"><span class="option-letter">C</span>Изменить офис</button></li>
+        <li><button class="option-btn" onclick="selectAnswer(this, false, 8)"><span class="option-letter">D</span>Сократить количество задач</button></li>
+      </ul>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-prev" id="prevBtn" onclick="prevQuestion()" disabled>← Назад</button>
+      <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Далее →</button>
+    </div>
+  </div>
+
+  <!-- Экран результатов -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-icon">🏆</div>
+    <h2 class="result-title">Тест завершён!</h2>
+    <div class="score-ring" id="scoreRing">
+      <span id="scoreValue">0/8</span>
+    </div>
+    <p class="result-message" id="resultMessage"></p>
+
+    <div class="summary-section" id="summarySection">
+      <h3 class="summary-title">📋 Подведение итогов</h3>
+      <div id="summaryList"></div>
+    </div>
+
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Пройти ещё раз</button>
+  </div>
+</div>
+
+<script>
+  let currentQuestion = 1;
+  const totalQuestions = 8;
+  let score = 0;
+  let answered = {};
+  let userAnswers = {};
+
+  const questionsData = {
+    1: {
+      text: "Какой рост продуктивности наблюдается при позитивном эмоциональном фоне сотрудников?",
+      correct: "+12%",
+      explanation: "Позитивный эмоциональный фон повышает выполнение задач на 12%."
+    },
+    2: {
+      text: "Что означает буква P в модели PERK?",
+      correct: "Purpose",
+      explanation: "Этот компонент отвечает за цель и осмысленность работы."
+    },
+    3: {
+      text: "Какая компания использовала модель «1-1-1»?",
+      correct: "Salesforce",
+      explanation: "В презентации именно эта компания использовала модель «1-1-1»."
+    },
+    4: {
+      text: "Что стало решением проблемы слабых коммуникаций в компании ПРАВОКАРД?",
+      correct: "Создание корпоративной платформы с сотрудниками",
+      explanation: "Это повысило вовлеченность и улучшило коммуникацию."
+    },
+    5: {
+      text: "Какой компонент модели PERK связан с поддержкой и балансом работы и личной жизни?",
+      correct: "Resilience",
+      explanation: "Этот компонент отвечает за устойчивость и чувство защищенности."
+    },
+    6: {
+      text: "Что сделала компания АДВ для борьбы со стрессом сотрудников?",
+      correct: "Создала закрытый Telegram-канал и коуч-сессии",
+      explanation: "Это помогло сотрудникам обсуждать стресс и получать поддержку."
+    },
+    7: {
+      text: "Какой результат получила Patagonia благодаря проявлению доброты к сотрудникам?",
+      correct: "Снижение текучести в 2 раза",
+      explanation: "Это стало результатом гибкого подхода к сотрудникам."
+    },
+    8: {
+      text: "Что рекомендуется сделать первым шагом для улучшения показателей команды?",
+      correct: "Оценить состояние сотрудников",
+      explanation: "В тексте рекомендуется начинать с опросов и замеров состояния."
+    }
+  };
+
+  function updateProgress() {
+    const percent = (currentQuestion / totalQuestions) * 100;
+    document.getElementById('progressFill').style.width = percent + '%';
+  }
+
+  function selectAnswer(btn, isCorrect, qNum) {
+    const block = btn.closest('.question-block');
+
+    if (answered[qNum]) return;
+    answered[qNum] = true;
+    userAnswers[qNum] = {
+      isCorrect: isCorrect,
+      userText: btn.textContent.trim().substring(1).trim()
+    };
+
+    const allBtns = block.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.classList.add('disabled'));
+
+    if (isCorrect) {
+      btn.classList.add('selected-correct');
+      score++;
+    } else {
+      btn.classList.add('selected-wrong');
+      allBtns.forEach(b => {
+        if (b.getAttribute('onclick').includes('true')) {
+          b.classList.add('selected-correct');
+        }
+      });
+    }
+
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  function showQuestion(num) {
+    document.querySelectorAll('.question-block').forEach(b => {
+      b.classList.remove('active');
+    });
+    document.querySelector(`.question-block[data-q="${num}"]`).classList.add('active');
+
+    document.getElementById('prevBtn').disabled = num === 1;
+    document.getElementById('nextBtn').disabled = !answered[num];
+    document.getElementById('nextBtn').textContent = num === totalQuestions ? 'Завершить →' : 'Далее →';
+
+    updateProgress();
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < totalQuestions) {
+      currentQuestion++;
+      showQuestion(currentQuestion);
+    } else {
+      showResults();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestion > 1) {
+      currentQuestion--;
+      showQuestion(currentQuestion);
+    }
+  }
+
+  function showResults() {
+    document.getElementById('quizContent').style.display = 'none';
+    document.getElementById('resultScreen').classList.add('active');
+    document.getElementById('progressFill').style.width = '100%';
+
+    const percent = Math.round((score / totalQuestions) * 100);
+    document.getElementById('scoreValue').textContent = score + '/' + totalQuestions;
+    document.getElementById('scoreRing').style.setProperty('--score', percent);
+
+    let message = '';
+    if (percent === 100) {
+      message = 'Идеально! Вы настоящий эксперт по корпоративному благополучию! 🌟';
+    } else if (percent >= 75) {
+      message = 'Отличный результат! Вы хорошо разбираетесь в теме. 👏';
+    } else if (percent >= 50) {
+      message = 'Неплохо! Есть куда расти. 📚';
+    } else {
+      message = 'Стоит повторить материал. Попробуйте ещё раз! 💪';
+    }
+    document.getElementById('resultMessage').textContent = message;
+
+    // Генерация подведения итогов
+    const summaryList = document.getElementById('summaryList');
+    summaryList.innerHTML = '';
+
+    for (let i = 1; i <= totalQuestions; i++) {
+      const data = questionsData[i];
+      const userAns = userAnswers[i];
+      const isCorrect = userAns && userAns.isCorrect;
+
+      const item = document.createElement('div');
+      item.className = 'summary-item ' + (isCorrect ? 'correct' : 'wrong');
+
+      const status = document.createElement('span');
+      status.className = 'summary-status ' + (isCorrect ? 'correct' : 'wrong');
+      status.textContent = isCorrect ? '✅ Верно' : '❌ Неверно';
+
+      const question = document.createElement('div');
+      question.className = 'summary-question';
+      question.textContent = i + '. ' + data.text;
+
+      const answer = document.createElement('div');
+      answer.className = 'summary-answer';
+      if (isCorrect) {
+        answer.innerHTML = 'Ваш ответ: <strong>' + data.correct + '</strong><br>' + data.explanation;
+      } else {
+        answer.innerHTML = 'Ваш ответ: ' + (userAns ? userAns.userText : 'не дан') + '<br>Правильный ответ: <strong>' + data.correct + '</strong><br>' + data.explanation;
+      }
+
+      item.appendChild(status);
+      item.appendChild(question);
+      item.appendChild(answer);
+      summaryList.appendChild(item);
+    }
+  }
+
+  function restartQuiz() {
+    currentQuestion = 1;
+    score = 0;
+    answered = {};
+    userAnswers = {};
+
+    document.querySelectorAll('.option-btn').forEach(btn => {
+      btn.classList.remove('selected-correct', 'selected-wrong', 'disabled');
+    });
+
+    document.getElementById('quizContent').style.display = 'block';
+    document.getElementById('resultScreen').classList.remove('active');
+    showQuestion(1);
+  }
+
+  // Инициализация
+  updateProgress();
+</script>
+
+</body>
+</html>
